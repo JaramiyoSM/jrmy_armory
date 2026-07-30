@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app" aria-hidden="true">
+        <div class="app__scrim"></div>
+        <div class="petals" id="petals"></div>
+
+        <section class="panel" role="dialog" aria-modal="true" aria-label="Weapon panel">
+            <span class="panel__corner panel__corner--tl"></span>
+            <span class="panel__corner panel__corner--tr"></span>
+            <span class="panel__corner panel__corner--bl"></span>
+            <span class="panel__corner panel__corner--br"></span>
+
+            <header class="head">
+                <div class="brand">
+                    <span class="brand__mark">✿</span>
+                    <div class="brand__text">
+                        <h1 class="brand__title" data-i18n="title">Armería</h1>
+                        <p class="brand__sub">
+                            <span class="badge" id="accessBadge" data-i18n="badge.member">Acceso activo</span>
+                            <span class="role" id="playerRole"></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="head__actions">
+                    <button class="icon-btn" id="soundBtn" aria-label="Sound" title="Sound"></button>
+                    <button class="lang" id="langBtn" aria-label="Language">
+                        <span class="lang__cur">ES</span>
+                        <span class="lang__alt">EN</span>
+                    </button>
+                    <button class="icon-btn icon-btn--close" id="closeBtn" aria-label="Close" title="Esc">✕</button>
+                </div>
+            </header>
+
+            <nav class="tabs" id="tabs">
+                <button class="tab is-active" data-tab="weapons" data-sfx="tab"><span class="tab__ico" data-ico="rifle"></span><span data-i18n="tab.weapons">Armas</span></button>
+                <button class="tab" data-tab="skins" data-sfx="tab"><span class="tab__ico" data-ico="skin"></span><span data-i18n="tab.skins">Skins</span></button>
+                <button class="tab" data-tab="customize" data-sfx="tab"><span class="tab__ico" data-ico="spark"></span><span data-i18n="tab.customize">Personalizar</span></button>
+                <button class="tab tab--admin" data-tab="admin" id="adminTab" data-sfx="tab"><span class="tab__ico" data-ico="key"></span><span data-i18n="tab.admin">Admin</span></button>
+            </nav>
+
+            <div class="body">
+                <section class="view is-active" data-view="weapons">
+                    <div class="toolbar">
+                        <label class="search">
+                            <span class="search__ico" data-ico="search"></span>
+                            <input id="weaponSearch" type="text" data-i18n-ph="search.weapons" placeholder="Buscar arma...">
+                        </label>
+                        <div class="chips" id="catChips"></div>
+                    </div>
+                    <div class="grid" id="weaponGrid"></div>
+                </section>
+
+                <section class="view" data-view="skins">
+                    <div class="skins">
+                        <aside class="skins__side" id="skinGroups"></aside>
+                        <div class="skins__main">
+                            <div class="grid grid--skins" id="skinGrid"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="view" data-view="customize">
+                    <div id="customize" class="customize"></div>
+                </section>
+
+                <section class="view" data-view="admin">
+                    <div class="admin">
+                        <form class="admin__form card" id="grantForm">
+                            <h2 class="section-h"><span data-ico="key" class="section-h__ico"></span><span data-i18n="admin.grantTitle">Dar acceso</span></h2>
+                            <label class="field">
+                                <span class="field__label" data-i18n="admin.target">ID o licencia</span>
+                                <input id="grantTarget" type="text" placeholder="1   ·   license:xxxxxxxx" autocomplete="off" required>
+                                <small class="field__hint" data-i18n="admin.targetHint">ID del jugador conectado o su licencia completa.</small>
+                            </label>
+                            <div class="field">
+                                <span class="field__label" data-i18n="admin.scope">Armas permitidas</span>
+                                <div class="seg" id="scopeSeg">
+                                    <button type="button" class="seg__opt is-active" data-scope="all" data-sfx="click" data-i18n="admin.scopeAll">Todas</button>
+                                    <button type="button" class="seg__opt" data-scope="pick" data-sfx="click" data-i18n="admin.scopePick">Elegir</button>
+                                </div>
+                            </div>
+                            <div class="picker" id="weaponPicker" hidden></div>
+                            <button type="submit" class="btn btn--primary" data-sfx="click" data-i18n="admin.grantBtn">Conceder acceso</button>
+                        </form>
+
+                        <div class="admin__list card">
+                            <h2 class="section-h"><span data-ico="list" class="section-h__ico"></span><span data-i18n="admin.listTitle">Accesos activos</span></h2>
+                            <div id="accessList" class="access"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <div class="toasts" id="toasts"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
